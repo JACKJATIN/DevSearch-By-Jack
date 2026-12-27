@@ -1,27 +1,27 @@
 {% load static %}
 <header class="header">
   <div class="container container--narrow">
-    <a href="{% url 'projects' %}" class="header__logo">
+    <a href="{% url 'projects' %}" class="header__logo" aria-label="DevSearch home">
       <img src="{% static 'images/logo.svg' %}" alt="DevSearch Logo" />
     </a>
     <nav class="header__nav">
-      <input type="checkbox" id="responsive-menu" />
-      <label for="responsive-menu" class="toggle-menu">
+      <input type="checkbox" id="responsive-menu" aria-label="Open navigation menu" aria-controls="primary-menu" />
+      <label for="responsive-menu" class="toggle-menu" aria-hidden="true">
         <span>Menu</span>
         <div class="toggle-menu__lines"></div>
       </label>
-      <ul class="header__menu">
-        <li class="header__menuItem"><a href="{% url 'profiles' %}">Developers</a></li>
-        <li class="header__menuItem"><a href="{% url 'projects' %}">Projects</a></li>
+      <ul class="header__menu" id="primary-menu">
+        <li class="header__menuItem"><a href="{% url 'profiles' %}" {% if request.resolver_match.url_name == 'profiles' %}aria-current="page"{% endif %}>Developers</a></li>
+        <li class="header__menuItem"><a href="{% url 'projects' %}" {% if request.resolver_match.url_name == 'projects' %}aria-current="page"{% endif %}>Projects</a></li>
         
 
         {% if request.user.is_authenticated %}
-        <li class="header__menuItem"><a href="{% url 'inbox' %}">Inbox</a></li>
-        <li class="header__menuItem"><a href="{% url 'account' %}">My Account</a></li>
-        <li class="header__menuItem"><a href="{% url 'logout' %}" class="btn btn--sub">Logout</a></li>
-        <li class="header__menuItem"><a href="{% url 'create-project' %}" class="btn btn--sub">ADD PROJECT</a></li>  
+        <li class="header__menuItem"><a href="{% url 'inbox' %}" {% if request.resolver_match.url_name == 'inbox' or request.resolver_match.url_name == 'message' %}aria-current="page"{% endif %}>Inbox</a></li>
+        <li class="header__menuItem"><a href="{% url 'account' %}" {% if request.resolver_match.url_name == 'account' %}aria-current="page"{% endif %}>My account</a></li>
+        <li class="header__menuItem"><a href="{% url 'logout' %}" class="btn btn--sub btn--nav-secondary">Logout</a></li>
+        <li class="header__menuItem"><a href="{% url 'create-project' %}" class="btn btn--main btn--nav-primary">Add project</a></li>
         {% else %}
-        <li class="header__menuItem"><a href="{% url 'login' %}" class="btn btn--sub">Login/Register</a></li>
+        <li class="header__menuItem"><a href="{% url 'login' %}" class="btn btn--main btn--nav-primary">Log in / Sign up</a></li>
         {% endif %}  
         
       </ul>

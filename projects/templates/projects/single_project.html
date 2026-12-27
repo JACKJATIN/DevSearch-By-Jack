@@ -1,4 +1,6 @@
 {% extends 'main.html' %}
+{% load static %}
+{% block title %}{{ project.title }} — DevSearch{% endblock %}
 
 {% block content %}
 
@@ -18,14 +20,14 @@
                 </div>
 
                 {% if project.source_link %}
-                <a class="singleProject__liveLink" href="{{project.source_link}}" target="_blank"><i
+                <a class="singleProject__liveLink" href="{{project.source_link}}" target="_blank" rel="noopener noreferrer"><i
                         class="zmdi zmdi-external-link"></i>Source
                     Code
                 </a>
                 {% endif %}
 
                 {% if project.demo_link %}
-                <a class="singleProject__liveLink" href="{{project.demo_link}}" target="_blank"><i
+                <a class="singleProject__liveLink" href="{{project.demo_link}}" target="_blank" rel="noopener noreferrer"><i
                         class="zmdi zmdi-external-link"></i>Live Demo
 
                 </a>
@@ -33,9 +35,9 @@
 
             </div>
             <div class="column column--2of3">
-                <img class="singleProject__preview" src="{{ project.imageURL}}" alt="portfolio thumbnail" />
+                <img class="singleProject__preview" src="{{ project.imageURL }}" alt="{{ project.title }} project preview" data-fallback="{% static 'images/project-a.png' %}" />
                 <a href="{% url 'user-profile' project.owner.id  %}"
-                    class="singleProject__developer">{{project.owner.name}}</a>
+                    class="singleProject__developer">By {{project.owner.name}}</a>
                 <h2 class="singleProject__title">{{project.title}}</h2>
                 <h3 class="singleProject__subtitle">About the Project</h3>
                 <div class="singleProject__info">
@@ -59,8 +61,9 @@
                         {% csrf_token %}
                         {% for field in form %}
                         <div class="form__field">
-                            <label for="formInput#textarea">{{field.label}}</label>
+                            <label for="{{ field.id_for_label }}">{{field.label}}</label>
                             {{field}}
+                            {% for error in field.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                         </div>
                         {% endfor %}
                         <input class="btn btn--sub btn--lg" type="submit" value="Add Review" />
@@ -74,7 +77,7 @@
                         {% if review.owner and review.owner.id %}
                         <div class="comment">
                             <a href="{% url 'user-profile' review.owner.id %}">
-                                <img class="avatar avatar--md" src="{{ review.owner.profile_image.url }}" alt="user" />
+                                <img class="avatar avatar--md" src="{{ review.owner.profile_image.url }}" alt="{{ review.owner.name }}'s profile photo" data-fallback="{% static 'images/profiles/user-default.png' %}" />
                             </a>
                             <div class="comment__details">
                                 <a href="{% url 'user-profile' review.owner.id %}" class="comment__author">{{ review.owner.name }}</a>
@@ -82,6 +85,8 @@
                             </div>
                         </div>
                         {% endif %}
+                        {% empty %}
+                        <p class="empty-state empty-state--compact">No feedback yet. Share a thoughtful first review.</p>
                         {% endfor %}
 
                     </div>

@@ -1,39 +1,48 @@
 {% extends 'main.html' %}
+{% block title %}Send a message — DevSearch{% endblock %}
 
 {% block content %}
 <!-- Main Section -->
 <main class="formPage my-xl">
     <div class="content-box">
         <div class="formWrapper">
-            <a class="backButton" href="{% url 'user-profile' recipient.id  %}"><i class="zmdi zmdi-chevron-left""></i></a>
-            <br>
+            <a class="backButton" href="{% url 'user-profile' recipient.id %}" aria-label="Back to developer profile"><i class="zmdi zmdi-chevron-left" aria-hidden="true"></i></a>
+            <div class="formPage__intro">
+                <p class="eyebrow">Start a conversation</p>
+                <h1>Message {{ recipient.name }}</h1>
+                <p>Say hello and tell them what you’d like to discuss.</p>
+            </div>
 
             <form class="form" method="POST">
                 {% csrf_token %}
 
                 {% if request.user.is_authenticated == False %}
                 <div class="form__field">
-                    <label for="formInput#text">{{form.name.label}}</label>
+                    <label for="{{ form.name.id_for_label }}">{{form.name.label}}</label>
                     {{form.name}}
+                    {% for error in form.name.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                 </div>
 
                 <div class="form__field">
-                    <label for="formInput#text">{{form.email.label}}</label>
+                    <label for="{{ form.email.id_for_label }}">{{form.email.label}}</label>
                     {{form.email}}
+                    {% for error in form.email.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                 </div>
                 {% endif %}
 
                 <div class="form__field">
-                    <label for="formInput#text">{{form.subject.label}}</label>
+                    <label for="{{ form.subject.id_for_label }}">{{form.subject.label}}</label>
                     {{form.subject}}
+                    {% for error in form.subject.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                 </div>
 
                 <div class="form__field">
-                    <label for="formInput#text">{{form.body.label}}</label>
+                    <label for="{{ form.body.id_for_label }}">{{form.body.label}}</label>
                     {{form.body}}
+                    {% for error in form.body.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                 </div>
 
-                <input class="btn btn--sub btn--lg  my-md" type="submit" value="Submit" />
+                <input class="btn btn--main btn--lg my-md" type="submit" value="Send message" />
             </form>
         </div>
     </div>

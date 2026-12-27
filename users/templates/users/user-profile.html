@@ -1,4 +1,6 @@
 {% extends 'main.html' %}
+{% load static %}
+{% block title %}{{ profile.name }} — DevSearch{% endblock %}
 
 {% block content %}
     
@@ -10,7 +12,7 @@
         <div class="column column--1of3">
           <div class="card text-center">
             <div class="card__body dev">
-              <img class="avatar avatar--xl" src="{{ profile.imageURL }}" />
+              <img class="avatar avatar--xl" src="{{ profile.imageURL }}" alt="{{ profile.name }}'s profile photo" data-fallback="{% static 'images/profiles/user-default.png' %}" />
               <h2 class="dev__name">{{ profile.name }}</h2>
               <p class="dev__title">{{ profile.short_intro }}</p>
               <p class="dev__location">Based in {{ profile.location }}</p>
@@ -18,7 +20,7 @@
               <ul class="dev__social">
                 {% if profile.social_github %}
                 <li>
-                    <a title="Github" href="{{ profile.social_github }}" target="_blank">
+                    <a title="GitHub" href="{{ profile.social_github }}" target="_blank" rel="noopener noreferrer">
                         <i class="zmdi zmdi-github-alt"></i>
                     </a>
                 </li>
@@ -26,7 +28,7 @@
 
                 {% if profile.social_X %}
                 <li>
-                    <a title="Twitter" href="{{ profile.social_X }}" target="_blank">
+                    <a title="X / Twitter" href="{{ profile.social_X }}" target="_blank" rel="noopener noreferrer">
                         <i class="zmdi zmdi-twitter"></i>
                     </a>
                 </li>
@@ -34,7 +36,7 @@
 
                 {% if profile.social_Linkedin %}
                 <li>
-                    <a title="LinkedIn" href="{{ profile.social_Linkedin }}" target="_blank">
+                    <a title="LinkedIn" href="{{ profile.social_Linkedin }}" target="_blank" rel="noopener noreferrer">
                         <i class="zmdi zmdi-linkedin"></i>
                     </a>
                 </li>
@@ -42,7 +44,7 @@
 
                 {% if profile.social_Website %}
                 <li>
-                    <a title="Personal Website" href="{{ profile.social_Website }}" target="_blank">
+                    <a title="Personal Website" href="{{ profile.social_Website }}" target="_blank" rel="noopener noreferrer">
                         <i class="zmdi zmdi-globe"></i>
                     </a>
                 </li>
@@ -94,12 +96,12 @@
                     <div class="column">
                         <div class="card project">
                             <a href="{% url 'project' project.id %}" class="project">
-                                <img class="project__thumbnail" src="{{project.imageURL}}" alt="project thumbnail" />
+                                <img class="project__thumbnail" src="{{project.imageURL}}" alt="{{ project.title }} project preview" data-fallback="{% static 'images/project-a.png' %}" />
                                 <div class="card__body">
                                     <h3 class="project__title">{{project.title}}</h3>
-                                    <p><a class="project__author" href="{% url 'user-profile' project.owner.id %}">By {{project.owner.name}}</a></p>
+                                    <p class="project__author">By {{project.owner.name}}</p>
                                     <p class="project--rating">
-                                        <span style="font-weight: bold;">{{project.vote_ratio}}%</span> Postitive
+                                        <span style="font-weight: bold;">{{project.vote_ratio}}%</span> Positive
                                         Feedback ({{project.vote_total}}) Vote{{project.vote_total|pluralize:"s"}}
                                     </p>
                                     <div class="project__tags">
@@ -113,8 +115,12 @@
                             </a>
                         </div>
                     </div>
+                    {% empty %}
+                    <div class="empty-state empty-state--compact">
+                        <h3>No projects yet</h3>
+                        <p>This developer has not shared a project yet.</p>
+                    </div>
                     {% endfor %}
-                    <!-- Add more project cards here -->
                 </div>
             </div>
           </div>

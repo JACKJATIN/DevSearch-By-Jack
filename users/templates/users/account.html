@@ -1,17 +1,23 @@
 {% extends 'main.html' %}
+{% load static %}
+{% block title %}My account — DevSearch{% endblock %}
 
 {% block content %}
 
 <!-- Main Section -->
 <main class="settingsPage profile my-md">
   <div class="container">
+    <div class="page-heading">
+      <p class="eyebrow">Your space</p>
+      <h1 class="page-title">My account</h1>
+    </div>
     <div class="layout">
       <div class="column column--1of3">
         <div class="card text-center">
           <div class="card__body dev">
             <a class="tag tag--pill tag--main settings__btn" href="{% url 'edit-account' %}"><i class="im im-edit"></i>
               Edit</a>
-            <img class="avatar avatar--xl dev__avatar" src="{{profile.imageURL}}" />
+            <img class="avatar avatar--xl dev__avatar" src="{{profile.imageURL}}" alt="{{ profile.name }}'s profile photo" data-fallback="{% static 'images/profiles/user-default.png' %}" />
             <h2 class="dev__name">{{profile.name}}</h2>
             <p class="dev__title">{{profile.short_intro}}</p>
             <p class="dev__location">Based in {{profile.location}}</p>
@@ -19,27 +25,27 @@
             <ul class="dev__social">
               {% if profile.social_github %}
               <li>
-                <a title="Github" href="{{profile.social_github}}" target="_blank"><i class="zmdi zmdi-github"></i></a>
+                <a title="GitHub" href="{{profile.social_github}}" target="_blank" rel="noopener noreferrer"><i class="zmdi zmdi-github"></i></a>
               </li>
               {% endif %}
 
 
               {% if profile.social_X %}
               <li>
-                <a title="Twitter" href="{{profile.social_X}}" target="_blank"><i class="zmdi zmdi-twitter""></i></a>
+                <a title="X / Twitter" href="{{profile.social_X}}" target="_blank" rel="noopener noreferrer"><i class="zmdi zmdi-twitter"></i></a>
               </li>
               {% endif %}
 
               {% if profile.social_Linkedin %}
               <li>
-                <a title="LinkedIn" href="{{profile.social_Linkedin}}" target="_blank"><i
+                <a title="LinkedIn" href="{{profile.social_Linkedin}}" target="_blank" rel="noopener noreferrer"><i
                     class="zmdi zmdi-linkedin"></i></a>
               </li>
               {% endif %}
 
               {% if profile.social_Website %}
               <li>
-                <a title="Personal Website" href="{{profile.social_Website}}" target="_blank"><i
+                <a title="Personal Website" href="{{profile.social_Website}}" target="_blank" rel="noopener noreferrer"><i
                     class="zmdi zmdi-globe"></i></a>
               </li>
               {% endif %}
@@ -61,7 +67,7 @@
               class="zmdi zmdi-plus"></i> Add Skill</a>
         </div>
 
-        <table class="settings__table">
+        <table class="settings__table" aria-label="Your skills">
           {% for skill in skills %}
           <tr>
             <td class="settings__tableInfo">
@@ -78,6 +84,8 @@
                 Delete</a>
             </td>
           </tr>
+          {% empty %}
+          <tr><td colspan="2" class="empty-table">You haven’t added any skills yet.</td></tr>
           {% endfor %}
         </table>
 
@@ -87,11 +95,11 @@
               class="im im-plus"></i> Add Project</a>
         </div>
 
-        <table class="settings__table">
+        <table class="settings__table" aria-label="Your projects">
           {% for project in projects %}
           <tr>
             <td class="settings__thumbnail">
-              <a href="{% url 'project' project.id %}"><img src="{{project.imageURL}}" alt="Project Thumbnail" /></a>
+              <a href="{% url 'project' project.id %}"><img src="{{project.imageURL}}" alt="{{ project.title }} project preview" data-fallback="{% static 'images/project-a.png' %}" /></a>
             </td>
             <td class="settings__tableInfo">
               <a href="{% url 'project' project.id %}">{{project.title}}</a>
@@ -105,6 +113,8 @@
                 Delete</a>
             </td>
           </tr>
+          {% empty %}
+          <tr><td colspan="3" class="empty-table">You haven’t shared a project yet.</td></tr>
           {% endfor %}
 
         </table>

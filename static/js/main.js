@@ -3,6 +3,15 @@
 let searchForm = document.getElementById('searchForm')
 let pageLinks = document.getElementsByClassName('page-link')
 
+document.querySelectorAll('img[data-fallback]').forEach((image) => {
+    image.addEventListener('error', () => {
+        const fallback = image.dataset.fallback
+        if (fallback && image.src !== new URL(fallback, window.location.href).href) {
+            image.src = fallback
+        }
+    }, { once: true })
+})
+
 //ENSURE SEARCH FORM EXISTS
 if (searchForm) {
     for (let i = 0; pageLinks.length > i; i++) {
@@ -24,27 +33,28 @@ if (searchForm) {
 
 
 
-let tags = document.getElementsByClassName('project-tag')
-
-for (let i = 0; tags.length > i; i++) {
-    tags[i].addEventListener('click', (e) => {
-        let tagId = e.target.dataset.tag
-        let projectId = e.target.dataset.project
-
-        // console.log('TAG ID:', tagId)
-        // console.log('PROJECT ID:', projectId)
-
-        fetch('http://127.0.0.1:8000/api/remove-tag/', {
-            method: 'DELETE',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ 'project': projectId, 'tag': tagId })
-        })
-            .then(response => response.json())
-            .then(data => {
-                e.target.remove()
+document.querySelectorAll('.project-tag').forEach((tagButton) => {
+    tagButton.addEventListener('click', async () => {
+        tagButton.disabled = true
+        try {
+            const response = await fetch('/api/remove-tag/', {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    project: tagButton.dataset.project,
+                    tag: tagButton.dataset.tag
+                })
             })
-
+            if (!response.ok) {
+                throw new Error('The tag could not be removed.')
+            }
+            tagButton.remove()
+        } catch (error) {
+            tagButton.disabled = false
+            tagButton.title = error.message
+        }
     })
-}
+})

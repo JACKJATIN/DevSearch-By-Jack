@@ -1,14 +1,16 @@
 // Invoke Functions Call on Document Loaded
 document.addEventListener('DOMContentLoaded', function () {
-  hljs.highlightAll();
+  if (window.hljs) {
+    window.hljs.highlightAll();
+  }
 });
 
 
-let alertWrapper = document.querySelector('.alert')
-let alertClose = document.querySelector('.alert__close')
-
-if (alertWrapper) {
-  alertClose.addEventListener('click', () =>
-    alertWrapper.style.display = 'none'
-  )
-}
+document.querySelectorAll('.alert').forEach((alertWrapper) => {
+  const alertClose = alertWrapper.querySelector('.alert__close')
+  if (alertClose) {
+    alertClose.addEventListener('click', () => {
+      alertWrapper.remove()
+    })
+  }
+})
