@@ -32,7 +32,14 @@ class ProjectApiTests(TestCase):
         response = self.client.get("/api/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(any(route["path"] == "/api/projects" for route in response.data))
+        self.assertIn(
+            {"method": "POST", "path": "/api/projects/<id>/vote/"},
+            response.data,
+        )
+        self.assertIn(
+            {"method": "DELETE", "path": "/api/remove-tag/"},
+            response.data,
+        )
 
     def test_vote_requires_authentication(self):
         response = self.client.post(
