@@ -433,6 +433,63 @@ img {
   margin-bottom: 4rem;
 }
 
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--color-light-gray);
+  font-size: 1.35rem;
+}
+
+.breadcrumbs a {
+  font-weight: 600;
+}
+
+.singleProject__sidebar {
+  align-self: flex-start;
+}
+
+.project-panel {
+  padding: 2.4rem;
+  border: 1px solid var(--color-light);
+  border-radius: 1.5rem;
+  background: #fff;
+}
+
+.project-panel .singleProject__toolStack {
+  margin: 1.3rem 0 0;
+}
+
+.project-panel__links {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-light);
+}
+
+.project-panel__links h3 {
+  margin-bottom: 1rem;
+  color: var(--color-sub);
+  font-size: 1.5rem;
+}
+
+.singleProject__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+
+.avatar--sm {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.muted-copy {
+  color: var(--color-light-gray);
+}
+
 .singleProject__liveLink {
   font-weight: 500;
   transition: all 0.3s ease-in-out;

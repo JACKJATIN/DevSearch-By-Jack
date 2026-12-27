@@ -1,8 +1,8 @@
 # Restoring DevSearch media to Neon
 
-The restored `devsearch_demo` database already contains project and profile records that reference media keys in the `devsearch-media` bucket. The app is configured to use Neon Object Storage through the standard `AWS_*` environment variables.
+The `devsearch_demo` database contains project and profile records that reference media keys in the `devsearch-media` bucket. The app uses Neon Object Storage through the standard `AWS_*` environment variables. The bucket is `public_read`: browsers can fetch media objects by URL, and only the server-side Neon credential can write them.
 
-This checkout contains 10 of the 13 referenced source files. Two project images and one profile image are missing locally, so the upload script reports them and uploads the available files without changing database rows.
+The upload script copies the 13 current project/profile image keys from `static/images/` into the branch bucket. It reports any local file that is missing and never prints storage credentials.
 
 From the project directory on a machine that can reach Neon, pull the branch-scoped storage variables and upload the local files:
 
@@ -13,5 +13,7 @@ source .env.neon-demo
 set +a
 python scripts/upload_neon_media.py
 ```
+
+The Render service has the matching branch endpoint, bucket name, region, and read/write credential configured. The script writes media to the same `devsearch_demo` branch bucket; it does not change the database or deploy the Render service.
 
 The environment file is ignored by Git. The uploader reads credentials from the environment and does not print them.

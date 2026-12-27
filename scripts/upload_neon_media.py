@@ -17,13 +17,13 @@ OBJECT_KEYS = (
     "portfolio_LHYbM7g.PNG",
     "GOV_banner_wNHa4w9.png",
     "project-a_jQIS2xR.png",
-    "THE_HOUSE_OF_TECH_STORE.png",
-    "HD-wallpaper-linux-programmer-pixel-art-linux-computer-hacker-pixel-8-bit.jpg",
     "profiles/DSC_1724.JPG",
     "profiles/84181154.png",
     "profiles/33843378.jpg",
-    "profiles/1.png",
     "profiles/user-default.png",
+    "Devsearch Home.jpg",
+    "project-c.png",
+    "project-b.png",
 )
 
 
