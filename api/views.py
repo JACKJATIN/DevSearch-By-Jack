@@ -10,11 +10,12 @@ from users.models import Profile
 @api_view(['GET'])    
 def getRoutes(request):
     routes = [
-        {'method': 'GET', 'path': '/api/projects'},
-        {'method': 'GET', 'path': '/api/projects/id'},
-        {'method': 'GET', 'path': '/api/projects/id/vote'},
-        {'method': 'POST', 'path': '/api/users/token'},
-        {'method': 'POST', 'path': '/api/users/token/refresh'},
+        {'method': 'GET', 'path': '/api/projects/'},
+        {'method': 'GET', 'path': '/api/projects/<id>'},
+        {'method': 'POST', 'path': '/api/projects/<id>/vote/'},
+        {'method': 'DELETE', 'path': '/api/remove-tag/'},
+        {'method': 'POST', 'path': '/api/users/token/'},
+        {'method': 'POST', 'path': '/api/users/token/refresh/'},
     ]
     return Response(routes)
 
