@@ -17,13 +17,13 @@ OBJECT_KEYS = (
     "portfolio_LHYbM7g.PNG",
     "GOV_banner_wNHa4w9.png",
     "project-a_jQIS2xR.png",
-    "profiles/DSC_1724.JPG",
-    "profiles/84181154.png",
-    "profiles/33843378.jpg",
     "profiles/user-default.png",
     "Devsearch Home.jpg",
     "project-c.png",
     "project-b.png",
+    "profiles/jatin-portfolio.webp",
+    "profiles/divyanshu-website.webp",
+    "profiles/dennisivy-avatar.webp",
 )
 
 
