@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .serializers import ProjectSerializer
 from projects.models import Project ,Review ,Tag
+from users.models import Profile
 
 
 @api_view(['GET'])    
@@ -51,11 +52,16 @@ def ProjectVote(request,pk):
     return Response(serializer.data)
 
 @api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
 def removeTag(request):
     tagId = request.data['tag']
     projectId = request.data['project']
 
     project = Project.objects.get(id=projectId)
+    profile = Profile.objects.filter(user=request.user).first()
+    if profile is None or project.owner_id != profile.id:
+        return Response({'detail': 'You do not have permission to update this project.'}, status=403)
+
     tag = Tag.objects.get(id=tagId)
 
     project.tags.remove(tag)

@@ -1,4 +1,5 @@
 {% extends 'main.html' %}
+{% block title %}Skill details — DevSearch{% endblock %}
 
 {% block content %}
 
@@ -7,16 +8,21 @@
 <main class="formPage my-xl">
     <div class="content-box">
         <div class="formWrapper">
-            <a class="backButton" href="{% url 'account' %}"><i class="zmdi zmdi-chevron-left""></i></a>
-            <br>
+            <a class="backButton" href="{% url 'account' %}" aria-label="Back to account"><i class="zmdi zmdi-chevron-left" aria-hidden="true"></i></a>
+            <div class="formPage__intro">
+                <p class="eyebrow">Skills</p>
+                <h1>Add a skill</h1>
+                <p>Show developers what you know and what you enjoy working on.</p>
+            </div>
 
             <form class="form" method="POST" action="">
                 {% csrf_token %}
 
                 {% for field in form %}
                 <div class="form__field">
-                    <label for="formInput#text"> {{field.label}}</label>
+                    <label for="{{ field.id_for_label }}">{{field.label}}</label>
                     {{field}}
+                    {% for error in field.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                 </div>
                 {% endfor %}
 

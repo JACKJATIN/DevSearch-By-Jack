@@ -1,70 +1,89 @@
 {% extends 'main.html' %}
+{% load static %}
+{% block title %}{{ project.title }} — DevSearch{% endblock %}
 
 {% block content %}
 
 <!-- Main Section -->
 <main class="singleProject my-md">
     <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="{% url 'projects' %}">Projects</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ project.title }}</span>
+        </nav>
         <div class="layout">
-            <div class="column column--1of3">
-                <h3 class="singleProject__subtitle">Tools & Stacks</h3>
+            <aside class="column column--1of3 singleProject__sidebar">
+              <section class="project-panel">
+                <p class="eyebrow">Built with</p>
+                <h2 class="singleProject__subtitle">Tools &amp; stack</h2>
                 <div class="singleProject__toolStack">
                     {% for tag in project.tags.all %}
                     <span class="tag tag--pill tag--sub tag--lg">
                         <small>{{tag}}</small>
                     </span>
+                    {% empty %}
+                    <p class="muted-copy">No technologies listed yet.</p>
                     {% endfor %}
-
                 </div>
 
+                {% if project.source_link or project.demo_link %}
+                <div class="project-panel__links">
+                  <h3>Explore this project</h3>
                 {% if project.source_link %}
-                <a class="singleProject__liveLink" href="{{project.source_link}}" target="_blank"><i
+                <a class="singleProject__liveLink" href="{{project.source_link}}" target="_blank" rel="noopener noreferrer"><i
                         class="zmdi zmdi-external-link"></i>Source
                     Code
                 </a>
                 {% endif %}
 
                 {% if project.demo_link %}
-                <a class="singleProject__liveLink" href="{{project.demo_link}}" target="_blank"><i
+                <a class="singleProject__liveLink" href="{{project.demo_link}}" target="_blank" rel="noopener noreferrer"><i
                         class="zmdi zmdi-external-link"></i>Live Demo
 
                 </a>
                 {% endif %}
-
-            </div>
+                </div>
+                {% endif %}
+              </section>
+            </aside>
             <div class="column column--2of3">
-                <img class="singleProject__preview" src="{{ project.imageURL}}" alt="portfolio thumbnail" />
-                <a href="{% url 'user-profile' project.owner.id  %}"
-                    class="singleProject__developer">{{project.owner.name}}</a>
-                <h2 class="singleProject__title">{{project.title}}</h2>
+                <img class="singleProject__preview" src="{{ project.imageURL }}" alt="{{ project.title }} project preview" data-fallback="{% static 'images/project-a.png' %}" />
+                <div class="singleProject__byline">
+                  {% if project.owner %}
+                  <img class="avatar avatar--sm" src="{{ project.owner.imageURL }}" alt="" aria-hidden="true" data-fallback="{% static 'images/profiles/user-default.png' %}" />
+                  <a href="{% url 'user-profile' project.owner.id %}" class="singleProject__developer">{{project.owner.name}}</a>
+                  {% endif %}
+                  <span class="project--rating">{{ project.vote_ratio }}% positive feedback · {{ project.vote_total }} vote{{ project.vote_total|pluralize:"s" }}</span>
+                </div>
+                <h1 class="singleProject__title">{{project.title}}</h1>
                 <h3 class="singleProject__subtitle">About the Project</h3>
                 <div class="singleProject__info">
-                    {{project.description}}
+                    {{project.description|linebreaks}}
                 </div>
                 <div class="comments">
                     <h3 class="singleProject__subtitle">Feedback</h3>
-                    <h5 class="project--rating">
-                        {{project.vote_ratio}}% Positive Feedback ({{project.vote_total}}
-                        Vote{{project.vote_total|pluralize:"s"}})
-                    </h5>
 
+                    {% if request.user.is_authenticated %}
                     {% if request.user.profile.id in project.reviewers %}
                     <p>You have already submitted your review for this project</p>
 
                     {% elif request.user.profile == project.owner %}
                     <p>You cannot review your own work</p>
 
-                    {% elif request.user.is_authenticated %}
+                    {% else %}
                     <form class="form" action="{% url 'project' project.id %}" method="POST">
                         {% csrf_token %}
                         {% for field in form %}
                         <div class="form__field">
-                            <label for="formInput#textarea">{{field.label}}</label>
+                            <label for="{{ field.id_for_label }}">{{field.label}}</label>
                             {{field}}
+                            {% for error in field.errors %}<p class="form__error">{{ error }}</p>{% endfor %}
                         </div>
                         {% endfor %}
                         <input class="btn btn--sub btn--lg" type="submit" value="Add Review" />
                     </form>
+                    {% endif %}
                     {% else %}
                     <a href="{% url 'login' %}?next={{request.path}}">Please login to leave a review</a>
                     {% endif %}
@@ -74,7 +93,7 @@
                         {% if review.owner and review.owner.id %}
                         <div class="comment">
                             <a href="{% url 'user-profile' review.owner.id %}">
-                                <img class="avatar avatar--md" src="{{ review.owner.profile_image.url }}" alt="user" />
+                                <img class="avatar avatar--md" src="{{ review.owner.imageURL }}" alt="{{ review.owner.name }}'s profile photo" data-fallback="{% static 'images/profiles/user-default.png' %}" />
                             </a>
                             <div class="comment__details">
                                 <a href="{% url 'user-profile' review.owner.id %}" class="comment__author">{{ review.owner.name }}</a>
@@ -82,13 +101,14 @@
                             </div>
                         </div>
                         {% endif %}
+                        {% empty %}
+                        <p class="empty-state empty-state--compact">No feedback yet. Share a thoughtful first review.</p>
                         {% endfor %}
 
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </div>
 </main>
 

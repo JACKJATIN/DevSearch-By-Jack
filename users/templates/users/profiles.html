@@ -1,4 +1,6 @@
 {% extends 'main.html' %}
+{% load static %}
+{% block title %}Find developers — DevSearch{% endblock %}
 
 
 {% block content %}
@@ -7,19 +9,19 @@
     <section class="hero-section text-center">
       <div class="container container--narrow">
         <div class="hero-section__box">
-          <h2>CONNECT WITH <span>DEVELOPERS</span></h2>
-          <h2>FROM AROUND THE WORLD</h2>
+          <h1>Find your people in <span>tech</span></h1>
+          <p class="hero-section__caption">Meet developers, learn what they build, and start a conversation.</p>
         </div>
 
         <div class="hero-section__search">
           <form id="searchForm" class="form" action="{% url 'profiles' %}" method="get">
             <div class="form__field">
-              <label for="formInput#search">Search Developers </label>
-              <input class="input input--text" id="formInput#search" type="text" name="search_query"
-                value = "{{search_query}}" placeholder="Search by developer name" />
+              <label for="developer-search">Search developers</label>
+              <input class="input input--text" id="developer-search" type="search" name="search_query"
+                value="{{search_query}}" placeholder="Search by name or skill" />
             </div>
 
-            <input class="btn btn--sub btn--lg" type="submit" value="Search" />
+                <button class="btn btn--main btn--lg" type="submit">Search developers</button>
           </form>
         </div>
       </div>
@@ -36,7 +38,7 @@
             <div class="dev">
               <a href="{% url 'user-profile' profile.id %}" class="card__body">
                 <div class="dev__profile">
-                  <img class="avatar avatar--md" src="{{profile.imageURL}}" alt="image" />
+                  <img class="avatar avatar--md" src="{{profile.imageURL}}" alt="{{ profile.name }}'s profile photo" data-fallback="{% static 'images/profiles/user-default.png' %}" />
                   <div class="dev__meta">
                     <h3>{{profile.name}}</h3>
                     <h5>{{profile.short_intro|slice:"60"}}</h5>
@@ -61,6 +63,12 @@
               </a>
             </div>
           </div>
+          {% empty %}
+            <div class="empty-state">
+              <span class="empty-state__icon" aria-hidden="true"><i class="zmdi zmdi-accounts"></i></span>
+              <h2>No developers found</h2>
+              <p>Try another name or skill and we’ll look again.</p>
+            </div>
           {% endfor %}
       </div>
     </section>

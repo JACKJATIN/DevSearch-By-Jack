@@ -1,21 +1,24 @@
 {% extends 'main.html' %}
+{% block title %}Confirm deletion — DevSearch{% endblock %}
 
 {% block content %}
-    
 <!-- Main Section -->
 <main class="formPage my-xl">
     <div class="content-box">
         <div class="formWrapper">
 
-            <br>
+            <div class="formPage__intro">
+                <p class="eyebrow">One last check</p>
+                <h1>Delete this item?</h1>
+            </div>
 
             <form class="form" action="" method="POST">
                 {% csrf_token %}
-                <p>Are you sure you want to delete "{{object}}"?</p>
+                <p class="delete-confirmation">Are you sure you want to delete <strong>“{{object}}”</strong>? This cannot be undone.</p>
 
-                <a class="btn btn--sub btn--lg  my-md" href="{{request.GET.next}}">Go Back</a>
+                <a class="btn btn--sub btn--lg my-md" href="{{request.GET.next}}">Go back</a>
 
-                <input class="btn btn--sub btn--lg  my-md" type="submit" value="Confirm" />
+                <input class="btn btn--danger btn--lg my-md" type="submit" value="Delete" />
             </form>
         </div>
     </div>
@@ -23,4 +26,3 @@
 
 
 {% endblock content %}
-    

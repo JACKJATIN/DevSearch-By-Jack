@@ -1,10 +1,14 @@
 {% extends 'main.html' %}
+{% block title %}Inbox — DevSearch{% endblock %}
 
 {% block content %}
 <!-- Main Section -->
 <main class="inbox my-xl">
   <div class="content-box">
-    <h3 class="inbox__title">New Messages(<span>{{unreadCount}}</span>)</h3>
+    <div class="page-heading">
+      <p class="eyebrow">Your conversations</p>
+      <h1 class="inbox__title">Inbox <span class="inbox__count">{{unreadCount}} unread</span></h1>
+    </div>
 
     <ul class="messages">
       {% for message in messageRequests %}
@@ -19,6 +23,12 @@
           <span class="message__subject">{{message.subject}}</span>
           <span class="message__date">{{message.created}}</span>
         </a>
+      </li>
+      {% empty %}
+      <li class="empty-state">
+        <span class="empty-state__icon" aria-hidden="true"><i class="zmdi zmdi-email-open"></i></span>
+        <h2>You’re all caught up</h2>
+        <p>Messages from developers will appear here.</p>
       </li>
       {% endfor %}
     </ul>

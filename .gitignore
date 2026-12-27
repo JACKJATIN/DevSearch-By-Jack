@@ -1,5 +1,8 @@
 venv/
 .venv/
+.venv*/
+__pycache__/
+*.py[cod]
 env/
 .env/
 *.sqlite3
@@ -7,3 +10,5 @@ staticfiles/
 DjangoDeploy/
 *.secret
 .env
+.env.neon-demo
+/DevSearch/wsgi.py.bak
