@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
-from projects.models import Project
+from projects.models import Project, Tag
 from users.models import Profile
 
 
@@ -72,3 +72,48 @@ class ProjectApiTests(TestCase):
         )
         self.assertEqual(refresh_response.status_code, 200)
         self.assertIn("access", refresh_response.data)
+
+    def test_remove_tag_rejects_anonymous_request(self):
+        tag = Tag.objects.create(name="Python")
+        self.project.tags.add(tag)
+
+        response = self.client.delete(
+            "/api/remove-tag/",
+            {"project": str(self.project.id), "tag": str(tag.id)},
+            format="json",
+        )
+
+        self.assertIn(response.status_code, (401, 403))
+        self.assertTrue(self.project.tags.filter(id=tag.id).exists())
+
+    def test_remove_tag_requires_project_ownership(self):
+        tag = Tag.objects.create(name="Python")
+        self.project.tags.add(tag)
+        user = User.objects.create_user(username="not-owner", password="test-pass-123")
+        self.client.force_authenticate(user=user)
+
+        response = self.client.delete(
+            "/api/remove-tag/",
+            {"project": str(self.project.id), "tag": str(tag.id)},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(self.project.tags.filter(id=tag.id).exists())
+
+    def test_project_owner_can_remove_tag(self):
+        tag = Tag.objects.create(name="Python")
+        self.project.tags.add(tag)
+        user = User.objects.create_user(username="project-owner", password="test-pass-123")
+        self.project.owner = user.profile
+        self.project.save(update_fields=["owner"])
+        self.client.force_authenticate(user=user)
+
+        response = self.client.delete(
+            "/api/remove-tag/",
+            {"project": str(self.project.id), "tag": str(tag.id)},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(self.project.tags.filter(id=tag.id).exists())
